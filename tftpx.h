@@ -7,17 +7,22 @@
 #ifndef TFTPX_H
 #define TFTPX_H
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <pthread.h>
-#include <sys/stat.h>
-#include <sys/socket.h>
-#include <arpa/inet.h>
-#include <netinet/in.h>
-#include <dirent.h>
+// ---- C 标准库 ----
+#include <stdio.h>  // 标准输入输出
+#include <stdlib.h> // 标准工具函数（malloc、exit 等）
+#include <string.h> // 字符串处理
 
+// ---- POSIX 系统调用 / 多线程 ----
+#include <dirent.h>   // 目录遍历（opendir、readdir）
+#include <pthread.h>  // POSIX 线程
+#include <sys/stat.h> // 文件状态（stat、mkdir）
+#include <unistd.h>   // UNIX 标准函数（read、write、close 等）
+
+
+// ---- 网络编程 ----
+#include <arpa/inet.h>  // 字节序转换（htons、inet_addr 等）
+#include <netinet/in.h> // IP 地址结构（sockaddr_in）
+#include <sys/socket.h> // 套接字接口
 
 #define CMD_RRQ (short)1
 #define CMD_WRQ (short)2
@@ -29,8 +34,7 @@
 
 
 // Without a '/' at the end.
-char *conf_document_root;
-
+extern char *conf_document_root;
 
 #define SERVER_PORT 10220
 // Max request datagram size
@@ -49,7 +53,7 @@ char *conf_document_root;
 // usecond
 #define PKT_TIME_INTERVAL 5*1000
 
-
+// 帧格式
 struct tftpx_packet{
 	ushort cmd;
 	union{

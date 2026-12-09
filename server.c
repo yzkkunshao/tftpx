@@ -7,6 +7,9 @@
 #include "tftpx.h"
 #include "work_thread.h"
 
+// Without a '/' at the end.
+char *conf_document_root;
+
 void config(){
 	conf_document_root = ".";//"/home/ideawu/books";
 }

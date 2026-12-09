@@ -60,8 +60,9 @@ int main(int argc, char **argv){
 	
 	// Initialize server address
 	server.sin_family = AF_INET;
-	server.sin_port = htons(port);
-	inet_pton(AF_INET, server_ip, &(server.sin_addr.s_addr));
+  server.sin_port = htons(port);
+  // presentation to net
+  inet_pton(AF_INET, server_ip, &(server.sin_addr.s_addr));
 	
 	// Command line interface.
 	while(1){
@@ -88,15 +89,12 @@ int main(int argc, char **argv){
 		}else if(strcmp(arg, "get") == 0){
 			arg = strtok (NULL, " \t\n");
 			local_file = strtok (NULL, " \t\n");
-			if(arg == NULL){
-				printf("Error: missing arguments\n");
-			}else{
-				if(local_file == NULL){
-					local_file = arg;
-				}
-				do_get(arg, local_file);
-			}
-		}else if(strcmp(arg, "put") == 0){
+      if (arg == NULL || local_file == NULL) {
+        printf("Error: missing arguments\n");
+      } else {
+        do_get(arg, local_file);
+      }
+      }else if(strcmp(arg, "put") == 0){
 			arg = strtok (NULL, " \t\n");
 			if(arg == NULL){
 				printf("Error: missing arguments\n");

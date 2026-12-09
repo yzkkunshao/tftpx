@@ -65,6 +65,13 @@ struct tftpx_packet{
 	char data[DATA_SIZE];
 };
 
+// A RRQ/WRQ request carries: filename\0mode\0blocksize\0
+// It starts right after the 2-byte cmd field, so it overlaps the filename[]
+// field and runs on through data[]. Access it through this helper instead of
+// overflowing filename[2] directly.
+#define REQUEST_STR(packet) ((char *)(packet) + sizeof(ushort))
+#define REQUEST_STR_SIZE (sizeof(struct tftpx_packet) - sizeof(ushort))
+
 struct tftpx_request{
 	int size;
 	struct sockaddr_in client;

@@ -137,8 +137,9 @@ void do_get(char *remote_file, char *local_file){
 	ushort block = 1;
 	
 	// Send request.
+	memset(&snd_packet, 0, sizeof(snd_packet));
 	snd_packet.cmd = htons(CMD_RRQ);
-	sprintf(snd_packet.filename, "%s%c%s%c%d%c", remote_file, 0, "octet", 0, blocksize, 0);
+	snprintf(REQUEST_STR(&snd_packet), REQUEST_STR_SIZE, "%s%c%s%c%d%c", remote_file, 0, "octet", 0, blocksize, 0);
 	sendto(sock, &snd_packet, sizeof(struct tftpx_packet), 0, (struct sockaddr*)&server, addr_len);
 	
 	FILE *fp = fopen(local_file, "w");
@@ -189,8 +190,9 @@ void do_put(char *filename){
 	int time_wait_ack;
 	
 	// Send request and wait for ACK#0.
+	memset(&snd_packet, 0, sizeof(snd_packet));
 	snd_packet.cmd = htons(CMD_WRQ);
-	sprintf(snd_packet.filename, "%s%c%s%c%d%c", filename, 0, "octet", 0, blocksize, 0);	
+	snprintf(REQUEST_STR(&snd_packet), REQUEST_STR_SIZE, "%s%c%s%c%d%c", filename, 0, "octet", 0, blocksize, 0);	
 	sendto(sock, &snd_packet, sizeof(struct tftpx_packet), 0, (struct sockaddr*)&server, addr_len);	
 	for(time_wait_ack = 0; time_wait_ack < PKT_RCV_TIMEOUT; time_wait_ack += 20000){
 		// Try receive(Nonblock receive).
@@ -283,6 +285,7 @@ void do_list(int sock, char *dir){
 	ushort block = 1;
 	
 	// Send request.
+	memset(&packet, 0, sizeof(packet));
 	packet.cmd = htons(CMD_LIST);
 	strcpy(packet.data, dir);
 	sendto(sock, &packet, sizeof(struct tftpx_packet), 0, (struct sockaddr*)&server, addr_len);

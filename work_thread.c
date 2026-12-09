@@ -127,7 +127,7 @@ void handle_list(int sock, struct tftpx_request *request){
 	struct tftpx_packet packet;
 	
 	if(strlen(r_path) + strlen(conf_document_root) > sizeof(fullpath) - 1){		
-		printf("Request path too long. %d\n", strlen(r_path) + strlen(conf_document_root));
+		printf("Request path too long. %lu\n", (unsigned long)(strlen(r_path) + strlen(conf_document_root)));
 		return;
 	}
 	
@@ -209,7 +209,7 @@ void handle_list(int sock, struct tftpx_request *request){
 void handle_rrq(int sock, struct tftpx_request *request){
 	struct tftpx_packet snd_packet;
 	char fullpath[256];
-	char *r_path = request->packet.filename;	// request file
+	char *r_path = REQUEST_STR(&request->packet);	// request file
 	char *mode = r_path + strlen(r_path) + 1;
 	char *blocksize_str = mode + strlen(mode) + 1;
 	int blocksize = atoi(blocksize_str);
@@ -219,7 +219,7 @@ void handle_rrq(int sock, struct tftpx_request *request){
 	}
 
 	if(strlen(r_path) + strlen(conf_document_root) > sizeof(fullpath) - 1){		
-		printf("Request path too long. %d\n", strlen(r_path) + strlen(conf_document_root));
+		printf("Request path too long. %lu\n", (unsigned long)(strlen(r_path) + strlen(conf_document_root)));
 		return;
 	}
 	
@@ -276,7 +276,7 @@ rrq_error:
 void handle_wrq(int sock, struct tftpx_request *request){
 	struct tftpx_packet ack_packet, rcv_packet;
 	char fullpath[256];
-	char *r_path = request->packet.filename;	// request file
+	char *r_path = REQUEST_STR(&request->packet);	// request file
 	char *mode = r_path + strlen(r_path) + 1;
 	char *blocksize_str = mode + strlen(mode) + 1;	
 	int blocksize = atoi(blocksize_str);
@@ -286,7 +286,7 @@ void handle_wrq(int sock, struct tftpx_request *request){
 	}
 
 	if(strlen(r_path) + strlen(conf_document_root) > sizeof(fullpath) - 1){		
-		printf("Request path too long. %d\n", strlen(r_path) + strlen(conf_document_root));
+		printf("Request path too long. %lu\n", (unsigned long)(strlen(r_path) + strlen(conf_document_root)));
 		return;
 	}
 	
